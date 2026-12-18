@@ -1512,6 +1512,51 @@ body.crt-enabled::after {
 }
 
 /* ==========================================================================
+   STAGE 07: CONTACT CARD
+   ========================================================================== */
+.contact-card {
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+}
+
+.contact-card-info {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.contact-lead {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.contact-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.62rem, 1.8vw, 0.85rem);
+  color: var(--accent-amber);
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.15s ease;
+}
+
+.contact-email-link:hover {
+  color: var(--accent-cyan);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 .pixel-footer {

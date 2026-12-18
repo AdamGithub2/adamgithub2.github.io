@@ -109,6 +109,24 @@
     });
   }
 
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const email = copyEmailBtn.getAttribute('data-email');
+      if (!email) return;
+      const done = () => {
+        playCoinSfx();
+        copyEmailBtn.innerHTML = '<i class="fas fa-check"></i> SKOPIOWANO!';
+        setTimeout(() => {
+          copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i> KOPIUJ ADRES';
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(() => {});
+      }
+    });
+  }
+
   // Attach subtle hover blip to buttons and nav links
   document.querySelectorAll('.pixel-btn, .hud-nav a, .social-pixel-btn').forEach((el) => {
     el.addEventListener('mouseenter', () => playBlipSfx());
