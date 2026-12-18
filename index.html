@@ -56,7 +56,7 @@
           </div>
         </div>
 
-        <nav class="hud-nav" aria-label="Główna nawigacja">
+        <nav id="hud-nav" class="hud-nav" aria-label="Główna nawigacja">
           <a href="#aboutme">01.O mnie</a>
           <a href="#projects">02.Projekty &amp; Gry</a>
           <a href="#work">03.Kariera</a>
@@ -71,16 +71,30 @@
             id="toggle-sfx"
             class="pixel-btn-sm"
             title="Włącz/wyłącz dźwięki 8-bit"
+            aria-label="Włącz lub wyłącz dźwięki 8-bit"
           >
-            <i class="fas fa-volume-mute"></i> SFX: OFF
+            <i class="fas fa-volume-mute"></i>
+            <span class="hud-btn-label">SFX: OFF</span>
           </button>
           <button
             type="button"
             id="toggle-crt"
             class="pixel-btn-sm"
             title="Włącz/wyłącz linie CRT monitora"
+            aria-label="Włącz lub wyłącz linie CRT monitora"
           >
-            <i class="fas fa-tv"></i> CRT: OFF
+            <i class="fas fa-tv"></i>
+            <span class="hud-btn-label">CRT: OFF</span>
+          </button>
+          <button
+            type="button"
+            id="toggle-mobile-menu"
+            class="pixel-btn-sm hud-menu-toggle"
+            aria-expanded="false"
+            aria-controls="hud-nav"
+            title="Pokaż/ukryj menu nawigacji"
+          >
+            <i class="fas fa-bars"></i> MENU
           </button>
         </div>
       </div>
@@ -511,9 +525,59 @@
           </div>
         </article>
 
-        <!-- GRY PRZEGLĄDARKOWE: PIXELWALK & MICROMETROPOLIS -->
+        <!-- GRY PRZEGLĄDARKOWE: ŚWIDNIK PRL, PIXELWALK & MICROMETROPOLIS -->
         <div class="games-showcase-grid">
-          <!-- GRA 1: PIXELWALK -->
+          <!-- GRA 1: ŚWIDNIK PRL -->
+          <article class="pixel-box pixel-box-amber game-cartridge-card">
+            <div>
+              <div
+                class="game-cover-banner"
+                style="border-color: var(--accent-amber); cursor: pointer"
+                data-lightbox-src="images/swidnikprl-cover.jpg"
+                data-lightbox-caption="Świdnik PRL — Izometryczny city-builder w realiach PRL-u"
+              >
+                <span
+                  class="game-status-pill"
+                  style="background: var(--accent-amber)"
+                >
+                  <i class="fas fa-building"></i> PRL CITY BUILDER
+                </span>
+                <img
+                  src="images/swidnikprl-cover.jpg"
+                  alt="Świdnik PRL - Gra City Builder w realiach PRL"
+                />
+              </div>
+              <div class="game-card-heading">
+                <h3 class="project-title" style="color: var(--accent-amber)">
+                  Świdnik PRL
+                </h3>
+                <span class="tech-tag">ISOMETRIC SIM</span>
+              </div>
+              <p style="font-size: 0.92rem; color: var(--text-main)">
+                Izometryczny city-builder w klimacie PRL-u. Buduj osiedla z
+                wielkiej płyty, przemysł i infrastrukturę Świdnika, zarządzaj
+                budżetem, kredytami NBP i reaguj na komunikaty Dziennika TV!
+              </p>
+            </div>
+            <div>
+              <a
+                href="https://adamgithub2.github.io/SwidnikPRL/"
+                target="_blank"
+                rel="noopener"
+                class="pixel-btn"
+                style="
+                  width: 100%;
+                  justify-content: center;
+                  border-color: var(--accent-amber);
+                  color: var(--accent-amber);
+                "
+              >
+                <i class="fas fa-play-circle"></i> ZAGRAJ W ŚWIDNIK PRL
+              </a>
+            </div>
+          </article>
+
+          <!-- GRA 2: PIXELWALK -->
           <article class="pixel-box game-cartridge-card">
             <div>
               <div

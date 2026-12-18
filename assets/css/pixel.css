@@ -249,6 +249,10 @@ body.crt-enabled::after {
   gap: 0.5rem;
 }
 
+.hud-menu-toggle {
+  display: none;
+}
+
 .pixel-btn-sm {
   font-family: var(--font-pixel);
   font-size: 0.55rem;
@@ -1538,6 +1542,12 @@ body.crt-enabled::after {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+@media (max-width: 1180px) {
+  .hud-bars {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .about-grid,
@@ -1557,10 +1567,55 @@ body.crt-enabled::after {
   }
 }
 
-@media (max-width: 640px) {
-  .hud-bars {
+@media (max-width: 768px) {
+  .hud-header {
+    position: relative;
+    padding: 0.5rem 0.75rem;
+  }
+  .hud-container {
+    gap: 0.5rem;
+  }
+  .hud-brand {
+    font-size: 0.65rem;
+  }
+  .hud-controls {
+    gap: 0.35rem;
+  }
+  .hud-controls .pixel-btn-sm {
+    font-size: 0.52rem;
+    padding: 0.4rem 0.5rem;
+  }
+  .hud-btn-label {
     display: none;
   }
+  .hud-menu-toggle {
+    display: inline-flex;
+  }
+  .hud-nav {
+    display: none;
+    width: 100%;
+    order: 3;
+    padding-top: 0.5rem;
+    border-top: 2px solid var(--border-light);
+  }
+  .hud-nav.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .hud-nav a {
+    font-size: 0.54rem;
+    padding: 0.48rem 0.5rem;
+    text-align: center;
+    background: #080b18;
+    border: 2px solid #26305e;
+  }
+  .game-section {
+    scroll-margin-top: 16px;
+  }
+}
+
+@media (max-width: 640px) {
   .hero-grid {
     padding: 1.5rem 1.15rem;
   }

@@ -68,8 +68,8 @@
       sfxEnabled = !sfxEnabled;
       sfxBtn.classList.toggle('active-toggle', sfxEnabled);
       sfxBtn.innerHTML = sfxEnabled
-        ? '<i class="fas fa-volume-up"></i> SFX: ON'
-        : '<i class="fas fa-volume-mute"></i> SFX: OFF';
+        ? '<i class="fas fa-volume-up"></i> <span class="hud-btn-label">SFX: ON</span>'
+        : '<i class="fas fa-volume-mute"></i> <span class="hud-btn-label">SFX: OFF</span>';
       if (sfxEnabled) playCoinSfx();
     });
   }
@@ -81,9 +81,31 @@
       const isOn = document.body.classList.contains('crt-enabled');
       crtBtn.classList.toggle('active-toggle', isOn);
       crtBtn.innerHTML = isOn
-        ? '<i class="fas fa-tv"></i> CRT: ON'
-        : '<i class="fas fa-tv"></i> CRT: OFF';
+        ? '<i class="fas fa-tv"></i> <span class="hud-btn-label">CRT: ON</span>'
+        : '<i class="fas fa-tv"></i> <span class="hud-btn-label">CRT: OFF</span>';
       playBlipSfx();
+    });
+  }
+
+  const mobileMenuBtn = document.getElementById('toggle-mobile-menu');
+  const hudNav = document.getElementById('hud-nav');
+  if (mobileMenuBtn && hudNav) {
+    const setMenuOpen = (open) => {
+      hudNav.classList.toggle('is-open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.classList.toggle('active-toggle', open);
+      mobileMenuBtn.innerHTML = open
+        ? '<i class="fas fa-times"></i> MENU'
+        : '<i class="fas fa-bars"></i> MENU';
+    };
+
+    mobileMenuBtn.addEventListener('click', () => {
+      setMenuOpen(!hudNav.classList.contains('is-open'));
+      playBlipSfx();
+    });
+
+    hudNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
     });
   }
 
@@ -98,7 +120,7 @@
   const dialogues = [
     'Cześć! Jestem doświadczonym fullstackiem aplikacji webowych i mobilnych — ponad 12 lat w IT, 5 lat z React Native i 2 lata z NestJS.',
     'Tworzę flagowy produkt ogrodniczy Plantiano.pl (RN 0.86, React 19, NestJS, AI) oraz systemy B2B.',
-    'Zagraj w moje gry przeglądarkowe: PixelWalk i MicroMetropolis lub posłuchaj moich utworów na Spotify!',
+    'Zagraj w moje gry przeglądarkowe: Świdnik PRL, PixelWalk i MicroMetropolis lub posłuchaj moich utworów na Spotify!',
     'Kliknij dowolny monitor CRT lub screen projektu poniżej, aby powiększyć podgląd.'
   ];
   let currentDialogueIdx = 0;
